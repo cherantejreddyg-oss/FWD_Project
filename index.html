@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTRACK — India Fleet Intelligence</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTRACK — India Fleet Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ==============================
+     HOME PAGE
+============================== -->
+<div id="home-page" style="display:none">
+
+  <!-- WORLD MAP BACKGROUND -->
+  <div id="home-world-map" style="position:absolute;inset:0;z-index:0;"></div>
+
+  <!-- Dark overlay so content is readable -->
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,10,15,0.92) 0%,rgba(5,10,15,0.7) 50%,rgba(5,10,15,0.3) 100%);pointer-events:none;"></div>
+
+  <!-- NAV -->
+  <nav class="home-nav" style="position:relative;z-index:10;">
+    <div class="home-logo"><div class="home-logo-dot"></div>NEXTRACK</div>
+    <div class="home-nav-links">
+      <button class="nav-link" onclick="goTo('login')">LOGIN</button>
+      <button class="nav-link pri" onclick="goTo('register')">REGISTER FREE</button>
+    </div>
+  </nav>
+
+  <!-- HERO CONTENT -->
+  <div class="home-hero" style="position:relative;z-index:2;">
+    <div class="home-content">
+      <div class="home-eyebrow">India Fleet Intelligence Platform</div>
+      <h1 class="home-h1">Track Every<br><span>Vehicle</span> Across<br>India — Live</h1>
+      <p class="home-p">Real-time GPS tracking for your entire fleet on a live India map. Monitor speed, fuel, routes and driver behaviour from a single powerful dashboard.</p>
+      <div class="home-btns">
+        <button class="hbtn2 solid" onclick="goTo('register')">GET STARTED FREE →</button>
+        <button class="hbtn2 ghost" onclick="goTo('login')">OPERATOR LOGIN</button>
+      </div>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="home-feat-cards" style="z-index:3;">
+      <div class="feat-card">
+        <div class="feat-icon">🗺️</div>
+        <div class="feat-ttl">Live India Map</div>
+        <div class="feat-desc">Real-time vehicle positions on interactive India map</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-ttl">Instant Alerts</div>
+        <div class="feat-desc">Speed, geofence & engine alerts in milliseconds</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-ttl">Analytics</div>
+        <div class="feat-desc">Fleet efficiency, fuel & distance reports</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-ttl">Geofencing</div>
+        <div class="feat-desc">Zone alerts for depots, toll gates & restricted areas</div>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="home-stats-bar" style="z-index:3;">
+      <div class="hstat-item"><div class="hstat-num">10+</div><div class="hstat-lbl">Vehicles Tracked</div></div>
+      <div class="hstat-item"><div class="hstat-num">28</div><div class="hstat-lbl">Indian Cities</div></div>
+      <div class="hstat-item"><div class="hstat-num">99.9%</div><div class="hstat-lbl">Uptime</div></div>
+      <div class="hstat-item"><div class="hstat-num">&lt;1s</div><div class="hstat-lbl">Update Interval</div></div>
+      <div class="hstat-item"><div class="hstat-num">FREE</div><div class="hstat-lbl">To Get Started</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     REGISTER PAGE
+============================== -->
+<div id="register-page" style="display:none">
+  <div class="reg-bg"><canvas id="reg-canvas"></canvas></div>
+
+  <svg class="home-india-svg" viewBox="0 0 400 500" fill="rgba(0,212,255,1)" xmlns="http://www.w3.org/2000/svg" style="opacity:0.04">
+    <path d="M200,10 L230,20 L260,15 L290,30 L310,50 L320,80 L315,100 L330,120 L340,150 L330,180 L340,200 L350,230 L340,260 L320,290 L300,310 L290,340 L270,360 L250,380 L230,400 L210,420 L200,440 L195,430 L185,410 L170,390 L150,370 L130,350 L120,320 L110,290 L100,260 L90,230 L100,200 L90,170 L80,140 L90,110 L100,85 L110,65 L130,45 L150,30 L170,18 Z"/>
+  </svg>
+
+  <div style="position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-60%,-50%);pointer-events:none;z-index:1;"></div>
+
+  <div class="register-box">
+    <button class="reg-back" onclick="goTo('home')">← BACK TO HOME</button>
+
+    <div class="reg-logo">
+      <div style="width:36px;height:36px;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;">
+        <div class="home-logo-dot" style="width:7px;height:7px;"></div>
+      </div>
+      <div class="reg-logo-txt">NEXTRACK</div>
+    </div>
+    <div class="reg-sub">Create Your Operator Account</div>
+
+    <!-- Success state -->
+    <div class="reg-success-box" id="reg-success">
+      <div class="reg-success-icon">✅</div>
+      <div class="reg-success-title">Account Created!</div>
+      <div class="reg-success-msg">Welcome to NEXTRACK.<br>You can now log in with your credentials.</div>
+      <button class="hbtn2 solid" onclick="goTo('login')" style="width:100%;padding:12px;">GO TO LOGIN →</button>
+    </div>
+
+    <!-- Form -->
+    <div id="reg-form">
+      <div class="reg-field">
+        <label>Username</label>
+        <input type="text" id="reg-uname" placeholder="Choose a username" autocomplete="off">
+      </div>
+
+      <div class="reg-field">
+        <label>Password</label>
+        <input type="password" id="reg-pwd" placeholder="Min 6 characters" autocomplete="new-password">
+      </div>
+
+      <div class="reg-field">
+        <label>Vehicle Number</label>
+        <input type="text" id="reg-vehicle" placeholder="MH 12 AB 3456" autocomplete="off" style="text-transform:uppercase">
+      </div>
+
+      <div class="reg-err" id="reg-err"></div>
+
+      <button class="hbtn2 solid" onclick="doRegister()" style="width:100%;padding:13px;margin-top:8px;font-size:12px;">
+        CREATE ACCOUNT →
+      </button>
+
+      <div style="text-align:center;margin-top:16px;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:1px;">
+        Already have an account? <span style="color:var(--accent);cursor:pointer;font-weight:700;" onclick="goTo('login')">LOGIN HERE</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==============================
+     LOGIN PAGE
+============================== -->
+<div id="login-page" style="display:none">
+  <div class="login-bg">
+    <canvas id="bg-canvas"></canvas>
+  </div>
+
+  <!-- India silhouette in background -->
+  <svg class="india-silhouette" viewBox="0 0 400 500" fill="rgba(0,212,255,1)" xmlns="http://www.w3.org/2000/svg">
+    <path d="M200,10 L230,20 L260,15 L290,30 L310,50 L320,80 L315,100 L330,120 L340,150 L330,180 L340,200 L350,230 L340,260 L320,290 L300,310 L290,340 L270,360 L250,380 L230,400 L210,420 L200,440 L195,430 L185,410 L170,390 L150,370 L130,350 L120,320 L110,290 L100,260 L90,230 L100,200 L90,170 L80,140 L90,110 L100,85 L110,65 L130,45 L150,30 L170,18 Z"/>
+    <path d="M200,440 L205,450 L200,460 L195,455 Z"/>
+    <!-- State borders suggestion -->
+    <path d="M150,150 L250,140 M140,200 L260,195 M130,250 L270,245 M160,300 L240,295" stroke="rgba(0,212,255,0.3)" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <div class="login-glow"></div>
+
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-icon"><div class="ping-dot"></div></div>
+      <div class="login-logo-text">NEXTRACK</div>
+    </div>
+    <div class="login-subtitle">India Fleet Intelligence Platform</div>
+
+    <div class="login-field">
+      <label>Email</label>
+      <input type="email" id="login-user" placeholder="you@example.com" autocomplete="off">
+    </div>
+
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" autocomplete="off">
+    </div>
+
+    <div class="login-error" id="login-err"></div>
+
+    <button class="login-btn" onclick="doLogin()">LOGIN →</button>
+
+    <div style="text-align:center; margin-top:18px; font-family:var(--font-mono); font-size:11px; color:var(--muted); letter-spacing:1px;">
+      Don't have an account? &nbsp;<span style="color:var(--accent); cursor:pointer; font-weight:700;" onclick="goTo('register')">REGISTER</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     MAIN APP
+============================== -->
+<div id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="h-logo">
+      <div class="h-logo-dot"></div>
+      NEXTRACK
+    </div>
+    <div class="h-divider"></div>
+    <div class="h-stat">
+      <div class="h-stat-val" id="hs-fleet" style="color:var(--accent)">0</div>
+      <div class="h-stat-lbl">Fleet</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-val" id="hs-moving" style="color:var(--green)">0</div>
+      <div class="h-stat-lbl">Moving</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-val" id="hs-idle" style="color:var(--yellow)">0</div>
+      <div class="h-stat-lbl">Idle</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-val" id="hs-stopped" style="color:var(--red)">0</div>
+      <div class="h-stat-lbl">Stopped</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-val" id="hs-alerts" style="color:var(--red)">0</div>
+      <div class="h-stat-lbl">Alerts</div>
+    </div>
+    <div class="h-actions">
+      <button class="hbtn" onclick="openM('m-addv')">＋ ADD VEHICLE</button>
+      <button class="hbtn" onclick="openM('m-gf')">⬡ GEOFENCE</button>
+      <button class="hbtn pri" onclick="doExport()">⬇ EXPORT</button>
+      <div class="user-chip">
+        <div class="user-avatar" id="user-av">A</div>
+        <span id="user-name">admin</span>
+      </div>
+      <button class="hbtn" onclick="doLogout()">LOGOUT</button>
+    </div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- LEFT -->
+    <div class="left-panel">
+      <div class="panel-hdr">
+        <span class="panel-hdr-title">Fleet Vehicles</span>
+        <span class="badge" id="fleet-badge">0</span>
+      </div>
+      <div class="search-wrap">
+        <input type="text" placeholder="SEARCH VEHICLE, DRIVER, CITY..." id="vsearch" oninput="filterVehicles()">
+      </div>
+      <div class="v-list" id="vlist"></div>
+    </div>
+
+    <!-- MAP -->
+    <div style="position:relative; overflow:hidden;">
+      <div id="map"></div>
+
+      <div class="map-clock">
+        <div class="map-clock-time" id="clock">--:--:--</div>
+        <div class="map-clock-date" id="clockdate"></div>
+      </div>
+
+      <div class="map-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--green);box-shadow:0 0 5px var(--green)"></div>Moving</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--yellow);box-shadow:0 0 5px var(--yellow)"></div>Idle</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--red);box-shadow:0 0 5px var(--red)"></div>Stopped</div>
+      </div>
+
+      <div class="map-ctrl-bar">
+        <button class="mctrl on" id="fc-all" onclick="filterMap('all')">ALL</button>
+        <button class="mctrl" id="fc-moving" onclick="filterMap('moving')">MOVING</button>
+        <button class="mctrl" id="fc-idle" onclick="filterMap('idle')">IDLE</button>
+        <button class="mctrl" id="fc-stopped" onclick="filterMap('stopped')">STOPPED</button>
+        <button class="mctrl" id="fc-trails" onclick="toggleTrails()">TRAILS</button>
+        <button class="mctrl" id="fc-traffic" onclick="toggleTrafficSignals()">🚦 SIGNALS</button>
+      </div>
+
+      <div class="toast" id="toast">
+        <div class="toast-dot"></div>
+        <span id="toast-msg">Alert!</span>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+      <div class="tabs">
+        <div class="tab on" onclick="switchTab('details')">DETAILS</div>
+        <div class="tab" onclick="switchTab('alerts')">ALERTS</div>
+        <div class="tab" onclick="switchTab('history')">HISTORY</div>
+        <div class="tab" onclick="switchTab('stats')">STATS</div>
+      </div>
+
+      <div class="tab-body on" id="tb-details">
+        <div id="det-panel">
+          <div style="text-align:center;padding:50px 20px 20px;color:var(--muted);">
+            <div style="font-size:36px;opacity:0.2;margin-bottom:10px">◉</div>
+            <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:3px">SELECT A VEHICLE</div>
+            <div style="font-size:10px;margin-top:8px;opacity:0.6">Click on the map or list</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-body" id="tb-alerts">
+        <div id="alerts-panel"></div>
+      </div>
+
+      <div class="tab-body" id="tb-history">
+        <div style="padding:4px 0 10px;font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Vehicle Trip History</div>
+        <div id="history-vehicle-select" style="margin-bottom:10px;">
+          <select id="hist-v-select" onchange="renderHistory()" style="width:100%;background:var(--card);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono);font-size:11px;padding:8px 10px;outline:none;cursor:pointer;">
+            <option value="">— Select Vehicle —</option>
+          </select>
+        </div>
+        <div id="history-panel">
+          <div style="text-align:center;padding:30px 10px;color:var(--muted);font-family:var(--font-mono);font-size:9px;letter-spacing:2px;">SELECT A VEHICLE ABOVE</div>
+        </div>
+      </div>
+
+      <div class="tab-body" id="tb-stats">
+        <div class="an-grid">
+          <div class="an-card"><div class="an-val" id="an-dist">—</div><div class="an-lbl">Total KM</div></div>
+          <div class="an-card"><div class="an-val" id="an-spd">—</div><div class="an-lbl">Avg km/h</div></div>
+          <div class="an-card"><div class="an-val" id="an-fuel">—</div><div class="an-lbl">Avg Fuel</div></div>
+          <div class="an-card"><div class="an-val" id="an-eff">—</div><div class="an-lbl">Efficiency</div></div>
+        </div>
+        <div class="bar-chart-wrap">
+          <div class="bar-chart-ttl">Hourly Activity (Today)</div>
+          <div class="bar-chart" id="hourly-bars"></div>
+        </div>
+        <div class="bar-chart-wrap">
+          <div class="bar-chart-ttl">Speed Distribution</div>
+          <div class="bar-chart" id="spd-dist-bars" style="height:45px"></div>
+        </div>
+        <div class="det-sec">
+          <div class="det-sec-ttl">Geofence Zones</div>
+          <div id="gf-list-panel"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <div class="si"><div class="sd on"></div><span>LIVE TRACKING</span></div>
+    <div class="si"><div class="sd on"></div><span>GPS SYNC: <span id="gps-pct">100%</span></span></div>
+    <div class="si"><div class="sd warn" id="alert-sd"></div><span id="alert-sb-txt">0 ACTIVE ALERTS</span></div>
+    <div class="si" style="margin-left:auto"><span>INDIA FLEET NETWORK</span></div>
+    <div class="si"><span id="last-upd">LAST UPDATE: --</span></div>
+  </div>
+
+</div>
+
+<!-- ADD VEHICLE MODAL -->
+<div class="modal-ov" id="m-addv">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">Register Vehicle</span>
+      <button class="modal-close" onclick="closeM('m-addv')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Vehicle ID</label><input id="nv-id" placeholder="NX-011" type="text"></div>
+      <div class="fg"><label>Type</label>
+        <select id="nv-type"><option>TRUCK</option><option>VAN</option><option>SEDAN</option><option>MOTORCYCLE</option><option>BUS</option><option>AUTO RICKSHAW</option></select>
+      </div>
+      <div class="fg"><label>Driver Name</label><input id="nv-driver" placeholder="Driver Name" type="text"></div>
+      <div class="fg"><label>License Plate</label><input id="nv-plate" placeholder="MH 12 AB 3456" type="text"></div>
+      <div class="fg"><label>Home City</label>
+        <select id="nv-city">
+          <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+          <option>Hyderabad</option><option>Chennai</option><option>Kolkata</option>
+          <option>Pune</option><option>Ahmedabad</option><option>Jaipur</option><option>Surat</option>
+        </select>
+      </div>
+      <button class="hbtn pri" style="width:100%;margin-top:10px;padding:11px" onclick="addVehicle()">REGISTER VEHICLE</button>
+    </div>
+  </div>
+</div>
+
+<!-- GEOFENCE MODAL -->
+<div class="modal-ov" id="m-gf">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">Create Geofence Zone</span>
+      <button class="modal-close" onclick="closeM('m-gf')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Zone Name</label><input id="gf-name" placeholder="Mumbai Port Zone" type="text"></div>
+      <div class="fg"><label>Zone Type</label>
+        <select id="gf-type"><option>RESTRICTED</option><option>DEPOT</option><option>DELIVERY HUB</option><option>TOLL</option><option>PARKING</option></select>
+      </div>
+      <div class="fg"><label>City</label>
+        <select id="gf-city">
+          <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+          <option>Hyderabad</option><option>Chennai</option><option>Kolkata</option>
+        </select>
+      </div>
+      <div class="fg"><label>Alert Trigger</label>
+        <select id="gf-alert"><option>ENTER & EXIT</option><option>ENTER ONLY</option><option>EXIT ONLY</option></select>
+      </div>
+      <button class="hbtn pri" style="width:100%;margin-top:10px;padding:11px" onclick="addGeofence()">CREATE ZONE</button>
+    </div>
+  </div>
+</div>
+<script src="javascript.js"></script>
+</body>
+</html>
